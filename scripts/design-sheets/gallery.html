@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatchaman Character Sheets — Edition 5.0 Gallery</title>
+  </head>
+  <body style="margin:0;background:#2a2a2a;color:#f5f5f0;font-family:Helvetica,Arial,sans-serif">
+    <div id="root" style="padding:32px">
+      <h1 style="font-family:Georgia,serif;font-size:22px;letter-spacing:0.08em">Loading sheets…</h1>
+    </div>
+    <script>
+      fetch('./sheets.json')
+        .then((r) => r.json())
+        .then((data) => {
+          const root = document.getElementById('root')
+          root.innerHTML = ''
+          const h = document.createElement('h1')
+          h.textContent = `Gatchaman — Character Sheets Compendium · Edition ${data.edition}`
+          h.style.cssText = 'font-family:Georgia,serif;font-size:22px;letter-spacing:0.06em;margin:0 0 6px'
+          const p = document.createElement('p')
+          p.textContent = `${data.total} sheets · use the toolbar to print to PDF (landscape, no margins, background graphics on).`
+          p.style.cssText = 'margin:0 0 24px;font-size:13px;opacity:0.7'
+          root.append(h, p)
+          data.sheets.forEach((sheet) => {
+            const fig = document.createElement('figure')
+            fig.style.cssText = 'margin:0 0 28px;break-inside:avoid;page-break-after:always'
+            const cap = document.createElement('figcaption')
+            cap.textContent = `${String(sheet.page).padStart(2, '0')} · ${sheet.id} · ${sheet.name}`
+            cap.style.cssText = 'font-size:12px;opacity:0.65;margin:0 0 6px;letter-spacing:0.04em'
+            const img = document.createElement('img')
+            img.src = `./${sheet.slug}.svg`
+            img.alt = `${sheet.name} — ${sheet.title} character design sheet`
+            img.style.cssText = 'display:block;width:100%;height:auto;box-shadow:0 18px 50px rgba(0,0,0,0.5)'
+            fig.append(cap, img)
+            root.append(fig)
+          })
+        })
+        .catch((err) => {
+          document.getElementById('root').textContent = `Could not load sheets: ${err.message}`
+        })
+    </script>
+  </body>
+</html>

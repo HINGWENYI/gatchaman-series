@@ -2247,6 +2247,187 @@ strong {
   margin-top: 1.6rem;
 }
 
+/* ---------- Character design sheets ---------- */
+
+.sheetbrowser {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.sheetbrowser__index {
+  display: grid;
+  gap: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #FFFFFF;
+}
+
+.sheetbrowser__group-head {
+  display: grid;
+  gap: 0.1rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sheetbrowser__group-head span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.sheetbrowser__group-head small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.sheetbrowser__group ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.sheetbrowser__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sheetbrowser__item:hover {
+  background: var(--paper-2);
+}
+
+.sheetbrowser__item.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.sheetbrowser__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eye);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--eye) 25%, transparent);
+  flex-shrink: 0;
+}
+
+.sheetbrowser__item-main {
+  display: grid;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.sheetbrowser__id {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.sheetbrowser__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheetbrowser__lock {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  opacity: 0.62;
+  flex-shrink: 0;
+}
+
+.sheetbrowser__stage {
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.sheetbrowser__frame {
+  padding: clamp(10px, 1.6vw, 18px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 184, 59, 0.16), transparent 60%),
+    var(--night-2);
+  box-shadow: var(--shadow-strong);
+}
+
+.sheetbrowser__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.sheetbrowser__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.sheetbrowser__caption strong {
+  color: var(--ink);
+}
+
+.sheetbrowser__caption-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+@media (max-width: 900px) {
+  .sheetbrowser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheetbrowser__index {
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .sheetbrowser__group ul {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  }
+}
+
+@media print {
+  .sheetbrowser__index,
+  .sheetbrowser__caption {
+    display: none;
+  }
+
+  .sheetbrowser__frame {
+    background: #fff;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
 /* ---------- World page ---------- */
 
 .arc-list {

@@ -6,14 +6,41 @@ Gatchaman* OVA and film series. Built with Vite + React + plain CSS.
 The site is a static, multi-page SPA: a lightweight hash router
 (`#/page#section`) switches between seven sections. All world, character,
 episode, and palette content is drawn from the Master Series Bible (Volume I)
-and Character Sheets (Volume II), Edition 4.0, and the Color Palette Codex.
+and Character Sheets (Volume II), Edition 5.0, and the Color Palette Codex.
+
+## Character design sheets
+
+Twenty-one production design sheets are generated as vector SVG from the
+Edition 5.0 compendium data, in two set families:
+
+- **Locked operatives (I-1 to I-5)** — orthographic front/back/profile
+  turnarounds, 3.1× helmet head detail with palette tokens, human and civilian
+  passports, and a three-state Demon Form strip.
+- **Allies, mentors and Galactor (II-1 to III-6)** — concept-illustration
+  plates that state each sheet's palette-lock status; where the source leaves a
+  palette open, the sheet says so rather than inventing merch hexes.
+
+Browse them in `#/characters#character-design-sheets`, open any sheet
+standalone at `/design-sheets/<slug>.svg`, or use
+`/design-sheets/gallery.html` to print or save the full set as a PDF
+(landscape, no margins, background graphics on).
+
+To regenerate after editing `scripts/design-sheets/canon.mjs` or
+`sheet.mjs`:
+
+```bash
+npm run sheets   # node scripts/design-sheets/build.mjs
+```
+
+The generator writes `public/design-sheets/*.svg`, `sheets.json` and
+`gallery.html`, which the Vite build copies into `dist/`.
 
 ## Sections
 
 - `#/home` — logo, Five Wings key visual, teaser, synopsis, news, release and broadcast info, streaming and social links
 - `#/about` — titles, genre and audience, synopsis, setting, themes, production history, OVA and film count
 - `#/world` — story arcs, world-building, locations, factions, technology, events, timeline
-- `#/characters` — nineteen dossiers by team, full daylight/Demon Form palettes, Neon Eye Codex
+- `#/characters` — twenty dossiers by team, full daylight/Demon Form palettes, Neon Eye Codex, and 21 character design sheets
 - `#/episodes` — OVA and movie guide with synopses, act breakdowns, and streaming links
 - `#/merchandise` — artbooks, worldbuilding art guide, productions dossiers, card series, posters
 - `#/info` — FAQ, contact, socials, newsletter, language, accessibility, privacy, terms, copyright
