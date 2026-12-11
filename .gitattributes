@@ -1,0 +1,3 @@
+*.pdf binary
+public/design-sheets/*.svg -text
+public/design-sheets/*.html -text
