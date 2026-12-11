@@ -2256,6 +2256,22 @@ strong {
   align-items: start;
 }
 
+.section--wide > .container {
+  max-width: min(1760px, 100%);
+}
+
+@media (min-width: 1500px) {
+  .sheetbrowser {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+}
+
+.sheetbrowser__aside {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
 .sheetbrowser__index {
   display: grid;
   gap: 1.4rem;
@@ -2263,6 +2279,16 @@ strong {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #FFFFFF;
+}
+
+.sheetbrowser__pdf {
+  width: 100%;
+}
+
+.sheetbrowser__pdf-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 .sheetbrowser__group-head {
@@ -2413,10 +2439,15 @@ strong {
   .sheetbrowser__group ul {
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   }
+
+  .sheetbrowser__pdf,
+  .sheetbrowser__pdf-note {
+    display: none;
+  }
 }
 
 @media print {
-  .sheetbrowser__index,
+  .sheetbrowser__aside,
   .sheetbrowser__caption {
     display: none;
   }

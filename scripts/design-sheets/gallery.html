@@ -22,6 +22,14 @@
           p.textContent = `${data.total} sheets · use the toolbar to print to PDF (landscape, no margins, background graphics on).`
           p.style.cssText = 'margin:0 0 24px;font-size:13px;opacity:0.7'
           root.append(h, p)
+          if (data.pdf) {
+            const dl = document.createElement('a')
+            dl.href = `./${data.pdf}`
+            dl.textContent = `Download the vector PDF (${data.total} pages, A3 landscape)`
+            dl.style.cssText =
+              'display:inline-block;margin:-12px 0 26px;padding:10px 16px;border-radius:999px;background:#e5b83b;color:#14161a;font-weight:700;text-decoration:none;font-size:13px'
+            root.append(dl)
+          }
           data.sheets.forEach((sheet) => {
             const fig = document.createElement('figure')
             fig.style.cssText = 'margin:0 0 28px;break-inside:avoid;page-break-after:always'

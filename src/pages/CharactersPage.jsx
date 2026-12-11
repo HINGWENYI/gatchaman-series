@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { characters, teams, neonEyeCodex } from '../data/characters.js'
 import { PageHeader, Section, Card, Badge, Swatch, Icon } from '../components/ui.jsx'
 import SheetBrowser from '../components/SheetBrowser.jsx'
+import { sheetsGallery } from '../data/designSheets.js'
 
 function CharacterPortrait({ character }) {
   const initial = character.name.replace(/^(Dr\.\s*)?/, '').charAt(0)
@@ -334,18 +335,20 @@ export default function CharactersPage() {
 
       <Section
         id="character-design-sheets"
+        className="section--wide"
         eyebrow="Character design sheets"
         title="Turnarounds, head detail & palettes"
         lead="Twenty-one production design sheets drawn from the Edition 5.0 Compendium and the Color Palette Codex: orthographic front, back and profile turnarounds, helmet head detail, human and civilian swatches, and Demon Form lodestars. Locked palettes are rendered in exact hex; where the source leaves a palette open, the sheet states the lock instead of inventing colour."
       >
         <SheetBrowser />
         <p className="release-note">
-          Sheets are vector (SVG) and stay sharp at any print size. Use “Open full sheet” for a single plate, or{' '}
-          <a className="text-link" href="/design-sheets/gallery.html" target="_blank" rel="noopener noreferrer">
+          Sheets are vector (SVG) and stay sharp at any size. Download the full set as a 21-page, A3-landscape
+          PDF with bookmarks from the button in the index, open a single plate with “Open full sheet”, or use{' '}
+          <a className="text-link" href={sheetsGallery} target="_blank" rel="noopener noreferrer">
             the printable gallery
             <Icon name="external" />
           </a>{' '}
-          to print or save the full set as a PDF — landscape, no margins, background graphics on.
+          to print each sheet.
         </p>
       </Section>
     </>

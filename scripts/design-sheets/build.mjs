@@ -1,15 +1,29 @@
-import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { operatives, allies, galactor, supporting, neonCodex, anchors } from './canon.mjs'
 import { renderOperative, renderOpen, renderMachine, renderIndex, svg } from './sheet.mjs'
+import { buildPdf } from './pdf.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, '..', '..', 'public', 'design-sheets')
 
+const allEntries = [
+  { slug: 'index' },
+  ...operatives.map((c) => ({ slug: c.slug })),
+  ...allies.map((c) => ({ slug: c.slug })),
+  ...galactor.map((c) => ({ slug: c.slug })),
+]
+
 mkdirSync(out, { recursive: true })
-for (const file of ['index.svg', 'sheets.json', ...operatives.map((c) => `${c.slug}.svg`), ...allies.map((c) => `${c.slug}.svg`), ...galactor.map((c) => `${c.slug}.svg`)]) {
+for (const file of ['sheets.json', 'gallery.html', 'Gatchaman-Character-Design-Sheets-E5.0.pdf', ...allEntries.map((e) => `${e.slug}.svg`)]) {
   rmSync(join(out, file), { force: true })
+}
+
+const sectionsFor = {
+  index: ['Cover', 'Roster', 'Neon Eye Codex'],
+  operatives: ['Turnaround · Bird Style', 'Head Detail · 3.1×', 'Human / Civilian Passport', 'Demon Form'],
+  allies: ['Concept Plate', 'Status & Keys', 'Swatch Breakdown'],
 }
 
 const pages = []
@@ -24,7 +38,18 @@ write(
   'index',
   renderIndex({ operatives, allies, galactor, supporting, anchors, codex: neonCodex }),
   'Gatchaman Character Sheets Compendium — Edition 5.0 — Sheet Index',
-  { page: 1, id: 'INDEX', name: 'Gatchaman — Character Sheets Compendium', group: 'Cover', title: 'Sheet Index', bird: 'Edition 5.0 · Volume II', role: 'Production design sheet set', neon: '#E5B83B', neonName: 'Gold register', lock: 'INDEX' }
+  {
+    page: 1,
+    id: 'INDEX',
+    name: 'Gatchaman — Character Sheets Compendium',
+    group: 'cover',
+    title: 'Sheet Index',
+    bird: 'Edition 5.0 · Volume II',
+    role: 'Production design sheet set',
+    neon: '#E5B83B',
+    neonName: 'Gold register',
+    lock: 'INDEX',
+  }
 )
 
 for (const c of operatives) {
@@ -44,7 +69,7 @@ for (const c of operatives) {
 }
 
 for (const c of allies) {
-  const content = c.inherited ? renderOperative({ ...c, styleName: 'Borrowed Hawk', title: 'Borrowed Hawk' }, { page: pageNo }) : renderOpen(c, { page: pageNo })
+  const content = c.inherited ? renderOperative(c, { page: pageNo }) : renderOpen(c, { page: pageNo })
   write(c.slug, content, `${c.id} — ${c.name} — character sheet`, {
     page: pageNo,
     group: 'allies',
@@ -83,6 +108,7 @@ writeFileSync(
     {
       edition: '5.0',
       source: ['Character Sheets Compendium, Edition 5.0 (Volume II)', 'Color Palette Codex workbook', 'Master Series Bible, Edition 5.0 Structured'],
+      pdf: 'Gatchaman-Character-Design-Sheets-E5.0.pdf',
       total: pages.length,
       sheets: pages,
     },
@@ -94,4 +120,18 @@ writeFileSync(
 
 copyFileSync(join(here, 'gallery.html'), join(out, 'gallery.html'))
 
-console.log(`Wrote ${pages.length} design sheets to public/design-sheets/`)
+// PDF: one A3-landscape page per sheet, SVG embedded as a vector form XObject.
+const pdfSheets = pages.map((page) => ({
+  ...page,
+  svg: readFileSync(join(out, `${page.slug}.svg`), 'utf8'),
+  sections: (page.group === 'operatives' ? sectionsFor.operatives : page.group === 'allies' || page.group === 'galactor' ? sectionsFor.allies : sectionsFor.index),
+}))
+const pdf = buildPdf({
+  sheets: pdfSheets,
+  title: 'Science Ninja Team Gatchaman — Character Design Sheets — Edition 5.0',
+  author: 'Science Ninja Team Gatchaman',
+  subject: 'Character Sheets Compendium, Edition 5.0 (Volume II) · production design sheets',
+})
+writeFileSync(join(out, 'Gatchaman-Character-Design-Sheets-E5.0.pdf'), pdf)
+
+console.log(`Wrote ${pages.length} design sheets + ${Math.round(pdf.length / 1024)} KB PDF to public/design-sheets/`)

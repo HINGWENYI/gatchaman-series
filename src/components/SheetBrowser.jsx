@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { designSheets, sheetGroups, sheetSrc } from '../data/designSheets.js'
+import { designSheets, sheetGroups, sheetSrc, sheetsPdf } from '../data/designSheets.js'
 import { Badge, Icon } from './ui.jsx'
 
 const lockTone = { LOCKED: 'green', PARTIAL: 'gold', OPEN: 'outline', ABSTRACT: 'outline', INDEX: 'outline' }
@@ -10,7 +10,8 @@ export default function SheetBrowser() {
 
   return (
     <div className="sheetbrowser">
-      <nav className="sheetbrowser__index" aria-label="Character design sheets">
+      <aside className="sheetbrowser__aside">
+        <nav className="sheetbrowser__index" aria-label="Character design sheets">
         {sheetGroups.map((group) => (
           <div key={group.id} className="sheetbrowser__group">
             <p className="sheetbrowser__group-head">
@@ -41,7 +42,12 @@ export default function SheetBrowser() {
             </ul>
           </div>
         ))}
-      </nav>
+        </nav>
+        <a className="btn btn--primary sheetbrowser__pdf" href={sheetsPdf} download>
+          Download the set · PDF
+        </a>
+        <p className="sheetbrowser__pdf-note">21 pages · A3 landscape · vector</p>
+      </aside>
 
       <figure className="sheetbrowser__stage">
         <div className="sheetbrowser__frame">

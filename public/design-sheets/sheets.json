@@ -5,6 +5,7 @@
     "Color Palette Codex workbook",
     "Master Series Bible, Edition 5.0 Structured"
   ],
+  "pdf": "Gatchaman-Character-Design-Sheets-E5.0.pdf",
   "total": 21,
   "sheets": [
     {
@@ -12,7 +13,7 @@
       "page": 1,
       "id": "INDEX",
       "name": "Gatchaman — Character Sheets Compendium",
-      "group": "Cover",
+      "group": "cover",
       "title": "Sheet Index",
       "bird": "Edition 5.0 · Volume II",
       "role": "Production design sheet set",

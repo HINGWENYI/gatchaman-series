@@ -21,19 +21,23 @@ Edition 5.0 compendium data, in two set families:
   palette open, the sheet says so rather than inventing merch hexes.
 
 Browse them in `#/characters#character-design-sheets`, open any sheet
-standalone at `/design-sheets/<slug>.svg`, or use
-`/design-sheets/gallery.html` to print or save the full set as a PDF
-(landscape, no margins, background graphics on).
+standalone at `/design-sheets/<slug>.svg`, print from
+`/design-sheets/gallery.html`, or download the whole set as a single PDF:
+`/design-sheets/Gatchaman-Character-Design-Sheets-E5.0.pdf` — 21 A3-landscape
+pages with each sheet embedded as SVG (native PDF vector content, no raster
+step), plus a bookmarked outline.
 
-To regenerate after editing `scripts/design-sheets/canon.mjs` or
-`sheet.mjs`:
+To regenerate after editing `scripts/design-sheets/canon.mjs` or `sheet.mjs`:
 
 ```bash
 npm run sheets   # node scripts/design-sheets/build.mjs
 ```
 
-The generator writes `public/design-sheets/*.svg`, `sheets.json` and
-`gallery.html`, which the Vite build copies into `dist/`.
+The generator writes `public/design-sheets/*.svg`, `sheets.json`,
+`gallery.html` and the PDF, which the Vite build copies into `dist/`. The PDF
+writer (`pdf.mjs`) has no dependencies; note that SVG-as-PDF relies on the
+/SVG XObject subtype, which modern viewers support but some legacy printers do
+not — keep the SVG/gallery as the fallback.
 
 ## Sections
 

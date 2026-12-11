@@ -37,3 +37,6 @@ export function sheetSrc(sheet) {
 export function sheetHref(sheet) {
   return `${base}/${sheet.slug}.svg`
 }
+
+export const sheetsPdf = `${base}/Gatchaman-Character-Design-Sheets-E5.0.pdf`
+export const sheetsGallery = `${base}/gallery.html`

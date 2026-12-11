@@ -974,5 +974,5 @@ export function renderIndex({ operatives, allies, galactor, supporting, anchors,
 }
 
 export function svg(content, title) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>${content}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;max-width:100%" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>${content}</svg>`
 }
